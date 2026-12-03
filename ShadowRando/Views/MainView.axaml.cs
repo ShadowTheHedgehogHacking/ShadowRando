@@ -276,7 +276,7 @@ public partial class MainView : UserControl
 
 	private string selectedFolderPath;
 	private bool avaloniaPreviewUI;
-	const string programVersion = "2026.01.30";
+	const string programVersion = "X-TEST";
 	private bool programInitialized = false;
 	private bool randomizeProcessing = false;
 
@@ -672,10 +672,11 @@ public partial class MainView : UserControl
 		settings.GamePath = selectedFolderPath;
 		if (!Directory.Exists("backup"))
 			Directory.CreateDirectory("backup");
-		if (!File.Exists(Path.Combine("backup", "main.dol")))
+		/*if (!File.Exists(Path.Combine("backup", "main.dol")))
 			File.Copy(Path.Combine(settings.GamePath, "sys", "main.dol"), Path.Combine("backup", "main.dol"));
 		if (!File.Exists(Path.Combine("backup", "bi2.bin")))
 			File.Copy(Path.Combine(settings.GamePath, "sys", "bi2.bin"), Path.Combine("backup", "bi2.bin"));
+		*/
 		if (!File.Exists(Path.Combine("backup", "setid.bin")))
 			File.Copy(Path.Combine(settings.GamePath, "files", "setid.bin"), Path.Combine("backup", "setid.bin"));
 		if (!File.Exists(Path.Combine("backup", "nukkoro2.inf")))
@@ -769,11 +770,11 @@ public partial class MainView : UserControl
 			return;
 		}
 		Tracker_ComboBox_Level.IsEnabled = true;
-		Spoilers_ListBox_LevelList.Items.Clear();
+		/*Spoilers_ListBox_LevelList.Items.Clear();
 		for (int i = 0; i < stagecount; i++)
 			Spoilers_ListBox_LevelList.Items.Add(GetStageName(stageids[i]));
 		Spoilers_ListBox_LevelList.IsEnabled = true;
-		Spoilers_ListBox_LevelList.SelectedIndex = 0;
+		Spoilers_ListBox_LevelList.SelectedIndex = 0;*/
 		Spoilers_Button_SaveLog.IsEnabled = true;
 		Spoilers_Button_MakeChart.IsEnabled = true;
 
@@ -785,27 +786,27 @@ public partial class MainView : UserControl
 	{
 		// Restore all backup files to undo any previous randomizations.
 		// No need to restore main.dol as we overwrite that regardless of settings.
-		File.Copy(Path.Combine("backup", "bi2.bin"), Path.Combine(settings.GamePath, "sys", "bi2.bin"), true);
+		//File.Copy(Path.Combine("backup", "bi2.bin"), Path.Combine(settings.GamePath, "sys", "bi2.bin"), true);
 		File.Copy(Path.Combine("backup", "setid.bin"), Path.Combine(settings.GamePath, "files", "setid.bin"), true);
 		File.Copy(Path.Combine("backup", "nukkoro2.inf"), Path.Combine(settings.GamePath, "files", "nukkoro2.inf"), true);
-		CopyDirectory(Path.Combine("backup", "fonts"), Path.Combine(settings.GamePath, "files", "fonts"), true);
-		CopyDirectory(Path.Combine("backup", "music"), Path.Combine(settings.GamePath, "files"), true);
-		CopyDirectory(Path.Combine("backup", "character"), Path.Combine(settings.GamePath, "files", "character"), true);
+		//CopyDirectory(Path.Combine("backup", "fonts"), Path.Combine(settings.GamePath, "files", "fonts"), true);
+		//CopyDirectory(Path.Combine("backup", "music"), Path.Combine(settings.GamePath, "files"), true);
+		//CopyDirectory(Path.Combine("backup", "character"), Path.Combine(settings.GamePath, "files", "character"), true);
 		CopyDirectory(Path.Combine("backup", "sets"), Path.Combine(settings.GamePath, "files"), true);
 
 		Dispatcher.UIThread.Post(() => UpdateProgressBar(10));
 
-		dolfile = File.ReadAllBytes(Path.Combine("backup", "main.dol"));
+		//dolfile = File.ReadAllBytes(Path.Combine("backup", "main.dol"));
 		var seed = CalculateSeed(settings.Seed);
 		Random r = new Random(seed);
-		byte[] buf;
+		/*byte[] buf;
 		List<int> tmpids = new List<int>((int)Levels.Ending + 1);
 		for (int i = 0; i < (int)Levels.Ending; i++)
 		{
 			stages[i] = new Stage(i);
-			buf = new byte[4];
+*//*			buf = new byte[4];
 			Array.Copy(dolfile, firstStageOffset + (i * stageOffset) + modeOffset, buf, 0, 4);
-			Array.Reverse(buf);
+			Array.Reverse(buf);*//*
 			int mode = BitConverter.ToInt32(buf, 0);
 			if ((mode & 0x10) == 0x10)
 				stages[i].IsLast = true;
@@ -846,8 +847,8 @@ public partial class MainView : UserControl
 		{
 			Dispatcher.UIThread.Post(() => Utils.ShowSimpleMessage("ShadowRando", "All valid stages for the selected randomization mode have been excluded! You must enable at least one stage.", ButtonEnum.Ok, Icon.Error));
 			return 1;
-		}
-		stagecount = tmpids.Count;
+		}*/
+		/*stagecount = tmpids.Count;
 		tmpids.Add((int)Levels.Ending);
 		stageids = tmpids.ToArray();
 		switch (settings.LevelOrder.Mode)
@@ -1599,18 +1600,18 @@ public partial class MainView : UserControl
 			buf.CopyTo(dolfile, expertModeExtendedLevelSlotsEndCheckPatchOffset2);
 			
 			// end patch
-		}
+		}*/
 
-		if (settings.Layout.Randomize && (settings.Layout.Weapon.RandomWeaponsInAllBoxes || settings.Layout.Weapon.RandomWeaponsInWeaponBoxes))
+/*		if (settings.Layout.Randomize && (settings.Layout.Weapon.RandomWeaponsInAllBoxes || settings.Layout.Weapon.RandomWeaponsInWeaponBoxes))
 		{
 			// special weapons box patch
 			buf = BitConverter.GetBytes(shadowBoxPatchValue);
 			Array.Reverse(buf);
 			buf.CopyTo(dolfile, shadowBoxPatchOffset);
 			// end special weapons box patch
-		}
+		}*/
 
-		if (settings.Music.Randomize)
+	/*	if (settings.Music.Randomize)
 		{
 			Dictionary<MusicCategory, List<string>> musicFiles = new Dictionary<MusicCategory, List<string>>()
 				{
@@ -1639,7 +1640,7 @@ public partial class MainView : UserControl
 				for (int i = 0; i < files.Length; i++)
 					File.Copy(pool[i % pool.Length], Path.Combine(settings.GamePath, "files", files[i]), true);
 			}
-		}
+		}*/
 
 		Dispatcher.UIThread.Post(() => UpdateProgressBar(25));
 
@@ -1651,7 +1652,7 @@ public partial class MainView : UserControl
 		}
 
 		Dispatcher.UIThread.Post(() => UpdateProgressBar(50));
-
+/*
 		if (settings.Subtitles.Randomize)
 		{
 			var randomizeSubtitles = RandomizeSubtitles(r);
@@ -1666,10 +1667,10 @@ public partial class MainView : UserControl
 			var	randomizeModelsResult = RandomizeModels(r);
 			if (randomizeModelsResult == 1)
 				return 1;
-		}
+		}*/
 
 		settings.Save();
-		File.WriteAllBytes(Path.Combine(settings.GamePath, "sys", "main.dol"), dolfile);
+		//File.WriteAllBytes(Path.Combine(settings.GamePath, "sys", "main.dol"), dolfile);
 		Dispatcher.UIThread.Post(() => UpdateProgressBar(100));
 		if (settings.Spoilers.AutosaveLog)
 		{
@@ -2321,7 +2322,7 @@ public partial class MainView : UserControl
 			}
 			
 			/// Mad Matrix Bomb Locations Special Case
-			if (stageId == 403 && settings.Layout.Misc.MadMatrixRandomizedBombLocations)
+			/*if (stageId == 403 && settings.Layout.Misc.MadMatrixRandomizedBombLocations)
 			{
 				var datOneFile = stageDataIdentifier + "_dat.one";
 				var datOneData = File.ReadAllBytes(Path.Combine("backup", "sets", stageDataIdentifier, datOneFile));
@@ -2345,7 +2346,7 @@ public partial class MainView : UserControl
 				{
 					RandomizeMadMatrixBombLocations(ref nrmLayoutData, splinesToReference, r);
 				}
-			}
+			}*/
 
 			/// Special Object Additions
 
@@ -2491,10 +2492,10 @@ public partial class MainView : UserControl
 		SetIdTableFunctions.SaveTable(Path.Combine(settings.GamePath, "files", "setid.bin"), true, setIdTable);
 
 		// patch bi2.bin since we require 64MB Dolphin
-		var buf = BitConverter.GetBytes(0);
+/*		var buf = BitConverter.GetBytes(0);
 		var bi2 = File.ReadAllBytes(Path.Combine("backup", "bi2.bin"));
 		buf.CopyTo(bi2, 0x4);
-		File.WriteAllBytes(Path.Combine(settings.GamePath, "sys", "bi2.bin"), bi2);
+		File.WriteAllBytes(Path.Combine(settings.GamePath, "sys", "bi2.bin"), bi2);*/
 		// end patch
 
 		if (settings.Layout.Enemy.AdjustMissionCounts && settings.Layout.Enemy.Mode == LayoutEnemyMode.Wild)
@@ -4571,7 +4572,7 @@ public partial class MainView : UserControl
 		await sw.WriteLineAsync($"Randomize Player 2's Model: {settings.Models.RandomizeP2}");
 		await sw.WriteLineAsync();
 		await sw.WriteLineAsync("---- Stage Reorder Result ----");
-		for (var i = 0; i < stagecount; i++)
+		/*for (var i = 0; i < stagecount; i++)
 		{
 			Stage stg = stages[stageids[i]];
 			await sw.WriteLineAsync($"{GetStageName(stageids[i])}:");
@@ -4582,7 +4583,7 @@ public partial class MainView : UserControl
 			if (stg.Dark != -1)
 				await sw.WriteLineAsync($"Dark -> {GetStageName(stg.Dark)} ({Array.IndexOf(stageids, stg.Dark) - i:+##;-##;0})");
 			await sw.WriteLineAsync();
-		}
+		}*/
 		sw.Close();
 	}
 

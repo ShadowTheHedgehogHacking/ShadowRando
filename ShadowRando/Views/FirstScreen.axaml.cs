@@ -95,21 +95,22 @@ public partial class FirstScreen : UserControl
 
 		if (multiPlatformSafeGamePathCompare.EndsWith("files") || multiPlatformSafeGamePathCompare.EndsWith("sys")) {
 			var parent = Directory.GetParent(gamePath);
-			if (parent != null && File.Exists(Path.Combine(parent.FullName, "sys", "main.dol")) && File.Exists(Path.Combine(parent.FullName, "sys", "bi2.bin")))
+			gamePath = parent.FullName;
+			/*if (parent != null && File.Exists(Path.Combine(parent.FullName, "sys", "main.dol")) && File.Exists(Path.Combine(parent.FullName, "sys", "bi2.bin")))
 			{
-				gamePath = parent.FullName;
+				
 			} else
 			{
 				gamePath = parent?.Parent?.FullName ?? gamePath;
-			}
+			}*/
 		}
 
-		if (!File.Exists(Path.Combine(gamePath, "sys", "main.dol")) || !File.Exists(Path.Combine(gamePath, "sys", "bi2.bin")))
+/*		if (!File.Exists(Path.Combine(gamePath, "sys", "main.dol")) || !File.Exists(Path.Combine(gamePath, "sys", "bi2.bin")))
 		{
 			_ = Utils.ShowSimpleMessage("Error", $"Not a valid Shadow the Hedgehog Extracted game.{Environment.NewLine}{Environment.NewLine}The correct format will have two folders:{Environment.NewLine}'sys' and 'files'.", ButtonEnum.Ok, Icon.Error);
 			buttonProcessing = false;
 			return;
-		}
+		}*/
 
 		bool missingEventsDetected = reloaded_missing_event_names.Any(eventName => !File.Exists(Path.Combine(gamePath, "files", "event", eventName)));
 		if (missingEventsDetected)
