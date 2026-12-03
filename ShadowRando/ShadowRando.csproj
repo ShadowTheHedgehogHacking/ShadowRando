@@ -1,13 +1,11 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFramework>net11.0</TargetFramework>
 		<LangVersion>13.0</LangVersion>
 		<Nullable>enable</Nullable>
 		<SelfContained>true</SelfContained>
-		<PublishTrimmed>false</PublishTrimmed>
-		<PublishSingleFile>true</PublishSingleFile>
-		<PublishAot>false</PublishAot>
+		<PublishAot>true</PublishAot>
 		<AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
 		<ApplicationIcon>Assets\logo.ico</ApplicationIcon>
 	</PropertyGroup>
@@ -32,6 +30,11 @@
 		<PackageReference Include="SkiaSharp" Version="4.159.0" />
 		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
 		<PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<TrimmerRootAssembly Include="ShadowRando" />
+		<TrimmerRootAssembly Include="ShadowSET" />
 	</ItemGroup>
 
 	<ItemGroup>

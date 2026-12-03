@@ -408,7 +408,7 @@ namespace ShadowRando.Core
 			{
 				object obj = Activator.CreateInstance(type);
 				Type valuetype = generictype.GetGenericArguments()[0];
-				CollectionDeserializer deserializer = (CollectionDeserializer)Activator.CreateInstance(typeof(ListDeserializer<>).MakeGenericType(valuetype));
+				CollectionDeserializer deserializer = CreateListDeserializer(valuetype);
 				deserializer.Deserialize(obj, group, groupName, collectionSettings, name, ini, fullname);
 				return obj;
 			}
@@ -492,6 +492,17 @@ namespace ShadowRando.Core
 				}
 			ini.Remove(fullname);
 			return result;
+		}
+
+		// AOT compatibility
+		private static CollectionDeserializer CreateListDeserializer(Type valuetype)
+		{
+			if (valuetype == typeof(Levels)) return new ListDeserializer<Levels>();
+			if (valuetype == typeof(EnemyTypes)) return new ListDeserializer<EnemyTypes>();
+			if (valuetype == typeof(ShadowSET.EWeapon)) return new ListDeserializer<ShadowSET.EWeapon>();
+			if (valuetype == typeof(ShadowSET.Object0190_Partner.EPartner)) return new ListDeserializer<ShadowSET.Object0190_Partner.EPartner>();
+			if (valuetype == typeof(SubtitleCharacters)) return new ListDeserializer<SubtitleCharacters>();
+			throw new NotSupportedException($"Add {valuetype} to IniSerializer.CreateListDeserializer.");
 		}
 
 		private static object GetDefaultValue(this Type type)
