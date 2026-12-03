@@ -282,7 +282,7 @@ public partial class MainView : UserControl
 
 	private string selectedFolderPath;
 	private bool avaloniaPreviewUI;
-	const string programVersion = "2026.07.25";
+	const string programVersion = "2026.12.02";
 	private bool programInitialized = false;
 	private bool randomizeProcessing = false;
 
