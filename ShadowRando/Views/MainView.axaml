@@ -813,8 +813,8 @@
             </TabItem>
             <TabItem Header="Models">
                 <StackPanel>
-                    <CheckBox x:Name="Models_CheckBox_RandomizeModel">Randomize Player Model</CheckBox>
-                    <CheckBox x:Name="Models_CheckBox_ModelP2" IsEnabled ="False">Randomize Player 2's Model</CheckBox>
+                    <CheckBox x:Name="Models_CheckBox_RandomizeModel" Click="Shared_CheckBox_UIUpdate_OnClick">Randomize Player Model</CheckBox>
+                    <CheckBox x:Name="Models_CheckBox_ModelP2">Randomize Player 2's Model</CheckBox>
                 </StackPanel>
             </TabItem>
           <TabItem Header="Tracker">

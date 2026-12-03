@@ -4828,6 +4828,8 @@ public partial class MainView : UserControl
 		// Music
 		Music_CheckBox_SkipRankTheme.IsEnabled = Music_CheckBox_RandomizeMusic.IsChecked.Value;
 		Music_CheckBox_SkipChaosPowerUseJingles.IsEnabled = Music_CheckBox_RandomizeMusic.IsChecked.Value;
+		// Models
+		Models_CheckBox_ModelP2.IsEnabled = Models_CheckBox_RandomizeModel.IsChecked.Value;
 	}
 
 	private void Shared_CheckBox_UIUpdate_OnClick(object? sender, RoutedEventArgs e)
