@@ -17,15 +17,7 @@ namespace ShadowRando.Core.SETMutations
 						break;
 					case Object0065_GUNBeetle enemy:
 						enemy.WeaponType = Utils.RandomEnumValue<Object0065_GUNBeetle.EWeapon>(r);
-						if (enemy.WeaponType == Object0065_GUNBeetle.EWeapon.NONE
-							&& enemy.ActionType == Object0065_GUNBeetle.EAction.USE_WEAPON)
-						{
-							enemy.ActionType = Object0065_GUNBeetle.EAction.SHOCK;
-							if (enemy.SparkDischarge == 0)
-								enemy.SparkDischarge = 2f;
-							if (enemy.SparkWait == 0)
-								enemy.SparkWait = 2f;
-						}
+						GUNBeetleNoWeaponToShock(enemy);
 						break;
 					case Object0066_GUNBigfoot enemy:
 						enemy.WeaponType = Utils.RandomEnumValue<Object0066_GUNBigfoot.EWeapon>(r);
@@ -44,6 +36,19 @@ namespace ShadowRando.Core.SETMutations
 						break;
 				}
 			}
+		}
+
+		private static void GUNBeetleNoWeaponToShock(Object0065_GUNBeetle beetle)
+		{
+			if (beetle.WeaponType != Object0065_GUNBeetle.EWeapon.NONE
+				|| beetle.ActionType != Object0065_GUNBeetle.EAction.USE_WEAPON)
+				return;
+
+			beetle.ActionType = Object0065_GUNBeetle.EAction.SHOCK;
+			if (beetle.SparkDischarge == 0)
+				beetle.SparkDischarge = 2f;
+			if (beetle.SparkWait == 0)
+				beetle.SparkWait = 2f;
 		}
 
 		internal static void ToGUNSoldier(int index, Object0064_GUNSoldier donor, ref List<SetObjectShadow> setData,
@@ -691,6 +696,7 @@ namespace ShadowRando.Core.SETMutations
 					newEntry.SparkDischarge = originalEnemy.AttackEnd;
 					newEntry.PatrolReversed = originalEnemy.PatrolReversed;
 					newEntry.IsGolden = r.Next(20) == 1 ? (ENoYes)1 : (ENoYes)0; // 5% chance of golden
+					GUNBeetleNoWeaponToShock(newEntry);
 					setData[index] = newEntry;
 					break;
 				}
@@ -724,6 +730,7 @@ namespace ShadowRando.Core.SETMutations
 					newEntry.SparkDischarge = originalEnemy.AttackEnd;
 					newEntry.PatrolReversed = originalEnemy.PatrolReversed;
 					newEntry.IsGolden = r.Next(20) == 1 ? (ENoYes)1 : (ENoYes)0; // 5% chance of golden
+					GUNBeetleNoWeaponToShock(newEntry);
 					setData[index] = newEntry;
 					break;
 				}
