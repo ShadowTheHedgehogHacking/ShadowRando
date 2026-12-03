@@ -527,8 +527,8 @@ public partial class MainView : UserControl
 		Layout_Misc_CheckBox_RandomItemBalloons.IsChecked = settings.Layout.Misc.RandomItemBalloons;
 		Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocations.IsChecked = settings.Layout.Misc.PseudoRandomCreamCheeseLocations;
 		Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocationsTreasureHunt.IsChecked = settings.Layout.Misc.PseudoRandomCreamCheeseLocationsTreasureHunt;
-		Layout_Misc_CheckBox_DestructiblesToEnemies.IsChecked = settings.Layout.Misc.DestructiblesToEnemies;
 		Layout_Misc_CheckBox_MadMatrixRandomizedBombLocations.IsChecked = settings.Layout.Misc.MadMatrixRandomizedBombLocations;
+		Layout_Misc_CheckBox_DestructiblesToEnemies.IsChecked = settings.Layout.Misc.DestructiblesToEnemies;
 
 		// Subtitles
 		Subtitles_CheckBox_RandomizeSubtitlesVoicelines.IsChecked = settings.Subtitles.Randomize;
@@ -632,8 +632,8 @@ public partial class MainView : UserControl
 		settings.Layout.Misc.RandomItemBalloons = Layout_Misc_CheckBox_RandomItemBalloons.IsChecked.Value;
 		settings.Layout.Misc.PseudoRandomCreamCheeseLocations = Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocations.IsChecked.Value;
 		settings.Layout.Misc.PseudoRandomCreamCheeseLocationsTreasureHunt = Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocationsTreasureHunt.IsChecked.Value;
-		settings.Layout.Misc.DestructiblesToEnemies = Layout_Misc_CheckBox_DestructiblesToEnemies.IsChecked.Value;
 		settings.Layout.Misc.MadMatrixRandomizedBombLocations = Layout_Misc_CheckBox_MadMatrixRandomizedBombLocations.IsChecked.Value;
+		settings.Layout.Misc.DestructiblesToEnemies = Layout_Misc_CheckBox_DestructiblesToEnemies.IsChecked.Value;
 
 		// Subtitles
 		settings.Subtitles.Randomize = Subtitles_CheckBox_RandomizeSubtitlesVoicelines.IsChecked.Value;
@@ -4544,8 +4544,8 @@ public partial class MainView : UserControl
 			await sw.WriteLineAsync($"Random Item Balloons: {settings.Layout.Misc.RandomItemBalloons}");
 			await sw.WriteLineAsync($"Pseudo-Random Cream and Cheese Locations: {settings.Layout.Misc.PseudoRandomCreamCheeseLocations}");
 			await sw.WriteLineAsync($"Pseudo-Random Cream and Cheese Locations Treasure Hunt: {settings.Layout.Misc.PseudoRandomCreamCheeseLocationsTreasureHunt}");
-			await sw.WriteLineAsync($"Destructibles To Enemies: {settings.Layout.Misc.DestructiblesToEnemies}");
 			await sw.WriteLineAsync($"Mad Matrix Randomized Bomb Locations: {settings.Layout.Misc.MadMatrixRandomizedBombLocations}");
+			await sw.WriteLineAsync($"Destructibles To Enemies: {settings.Layout.Misc.DestructiblesToEnemies}");
 		}
 
 		await sw.WriteLineAsync("---- Subtitles ----");
@@ -4800,6 +4800,7 @@ public partial class MainView : UserControl
 		Layout_Misc_CheckBox_RandomItemBalloons.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value;
 		Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocations.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value;
 		Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocationsTreasureHunt.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && Layout_Misc_CheckBox_PseudoRandomCreamCheeseLocations.IsChecked.Value;
+		Layout_Misc_CheckBox_MadMatrixRandomizedBombLocations.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value;
 		Layout_Misc_CheckBox_DestructiblesToEnemies.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
 		// --End Layout--
 		// Subtitles

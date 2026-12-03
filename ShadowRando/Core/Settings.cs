@@ -185,9 +185,9 @@ namespace ShadowRando.Core
 		[IniAlwaysInclude]
 		public bool PseudoRandomCreamCheeseLocationsTreasureHunt;
 		[IniAlwaysInclude]
-		public bool DestructiblesToEnemies;
-		[IniAlwaysInclude]
 		public bool MadMatrixRandomizedBombLocations;
+		[IniAlwaysInclude]
+		public bool DestructiblesToEnemies;
 	}
 
 	public class SettingsSubtitles
