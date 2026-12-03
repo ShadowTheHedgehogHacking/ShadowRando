@@ -104,6 +104,8 @@ public partial class MainView : UserControl
 	private const int enemyWeaponDropSharedPatchOffset = 0x1A4190;
 	private const int enemyWeaponDropBkWormPatchOffset = 0x18C704;
 	private const int enemyWeaponDropGUNBigfootPatchOffset = 0x281620;
+	private const int bkWingLargeDeadFallSpeedPatchOffset = 0x57A4E0;
+	private const float bkWingLargeDeadFallSpeedPatchValue = 200.0f; // original is 10
 	private const int partnerAffiliationDarkPatchValue = 0x38E00000;
 	private const int partnerAffiliationHeroPatchValue = 0x38E00002;
 	private const int partnerAffiliationEggmanStaticAssociationPatchOffset = 0x20A048;
@@ -1612,6 +1614,15 @@ public partial class MainView : UserControl
 			buf.CopyTo(dolfile, expertModeExtendedLevelSlotsEndCheckPatchOffset1);
 			buf.CopyTo(dolfile, expertModeExtendedLevelSlotsEndCheckPatchOffset2);
 			
+			// end patch
+		}
+
+		if (settings.Layout.Randomize)
+		{
+			// patch vehicle type Black Hawk/Volts to fall faster (kills dont count until they hit the ground)
+			buf = BitConverter.GetBytes(bkWingLargeDeadFallSpeedPatchValue);
+			Array.Reverse(buf);
+			buf.CopyTo(dolfile, bkWingLargeDeadFallSpeedPatchOffset);
 			// end patch
 		}
 
