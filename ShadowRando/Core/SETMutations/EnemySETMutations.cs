@@ -38,6 +38,30 @@ namespace ShadowRando.Core.SETMutations
 			}
 		}
 
+		internal static void RandomizeShields(IReadOnlyList<SetObjectShadow> setData, int percent, Random r)
+		{
+			foreach (var entry in setData)
+			{
+				switch (entry)
+				{
+					case Object0064_GUNSoldier enemy:
+						enemy.HaveShield = RollShield(percent, r);
+						break;
+					case Object0079_EggPawn enemy:
+						enemy.HaveShield = RollShield(percent, r);
+						break;
+					case Object008C_BkGiant enemy:
+						enemy.CanBlockShots = RollShield(percent, r);
+						break;
+					case Object008D_BkSoldier enemy:
+						enemy.HaveShield = RollShield(percent, r);
+						break;
+				}
+			}
+		}
+
+		private static ENoYes RollShield(int percent, Random r) => r.Next(100) < percent ? ENoYes.Yes : ENoYes.No;
+
 		private static void GUNBeetleNoWeaponToShock(Object0065_GUNBeetle beetle)
 		{
 			if (beetle.WeaponType != Object0065_GUNBeetle.EWeapon.NONE

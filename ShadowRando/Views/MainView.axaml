@@ -333,8 +333,8 @@
                                 <CheckBox x:Name="Layout_Enemy_CheckBox_KeepType" IsChecked="True">Keep Type (Flying -> Flying)</CheckBox>
                                 <CheckBox x:Name="Layout_Enemy_CheckBox_KeepAffiliation" IsEnabled="False">Keep Affiliation (GUN -> GUN)</CheckBox>
                                 <CheckBox x:Name="Layout_Enemy_CheckBox_RandomWeapons">Random Weapons (Original Enemies Only)</CheckBox>
-                                <Grid IsEnabled="False" ColumnDefinitions="Auto, Auto">
-                                    <CheckBox x:Name="Layout_Enemy_CheckBox_ShieldBlockProbability" Grid.Column="0">Shield/Block Probability</CheckBox>
+                                <Grid ColumnDefinitions="Auto, Auto">
+                                    <CheckBox x:Name="Layout_Enemy_CheckBox_ShieldBlockProbability" Grid.Column="0" Click="Shared_CheckBox_UIUpdate_OnClick">Shield/Block Probability %</CheckBox>
                                     <NumericUpDown x:Name="Layout_Enemy_NumericUpDown_ShieldBlockProbability"
                                                    Grid.Column="1" Increment="1" Value="10" Margin="10,0,10,0"
                                                    Maximum="100" Minimum="0">

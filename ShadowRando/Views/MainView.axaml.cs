@@ -499,6 +499,8 @@ public partial class MainView : UserControl
 		Layout_Enemy_ComboBox_Mode.SelectedIndex = (int)settings.Layout.Enemy.Mode;
 		Layout_Enemy_CheckBox_KeepType.IsChecked = settings.Layout.Enemy.KeepType;
 		Layout_Enemy_CheckBox_RandomWeapons.IsChecked = settings.Layout.Enemy.RandomWeapons;
+		Layout_Enemy_CheckBox_ShieldBlockProbability.IsChecked = settings.Layout.Enemy.ShieldBlockProbability;
+		Layout_Enemy_NumericUpDown_ShieldBlockProbability.Value = settings.Layout.Enemy.ShieldBlockProbabilityPercent;
 		Layout_Enemy_CheckBox_OnlySelectedEnemyTypes.IsChecked = settings.Layout.Enemy.OnlySelectedTypes;
 		
 		foreach (var nme in settings.Layout.Enemy.SelectedEnemies)
@@ -599,6 +601,8 @@ public partial class MainView : UserControl
 		settings.Layout.Enemy.Mode = (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex;
 		settings.Layout.Enemy.KeepType = Layout_Enemy_CheckBox_KeepType.IsChecked.Value;
 		settings.Layout.Enemy.RandomWeapons = Layout_Enemy_CheckBox_RandomWeapons.IsChecked.Value;
+		settings.Layout.Enemy.ShieldBlockProbability = Layout_Enemy_CheckBox_ShieldBlockProbability.IsChecked.Value;
+		settings.Layout.Enemy.ShieldBlockProbabilityPercent = (int)Layout_Enemy_NumericUpDown_ShieldBlockProbability.Value;
 		settings.Layout.Enemy.OnlySelectedTypes = Layout_Enemy_CheckBox_OnlySelectedEnemyTypes.IsChecked.Value;
 
 		settings.Layout.Enemy.SelectedEnemies = [];
@@ -2330,6 +2334,18 @@ public partial class MainView : UserControl
 					break;
 			}
 			
+			if (settings.Layout.Enemy.ShieldBlockProbability)
+			{
+				var shieldPercent = settings.Layout.Enemy.ShieldBlockProbabilityPercent;
+				EnemySETMutations.RandomizeShields(cmnLayoutData, shieldPercent, r);
+				if (nrmLayoutData != null)
+					EnemySETMutations.RandomizeShields(nrmLayoutData, shieldPercent, r);
+				if (hrdLayoutData != null)
+					EnemySETMutations.RandomizeShields(hrdLayoutData, shieldPercent, r);
+				if (ds1LayoutData != null && enemyMode == LayoutEnemyMode.Wild && settings.Layout.Misc.DestructiblesToEnemies)
+					EnemySETMutations.RandomizeShields(ds1LayoutData, shieldPercent, r);
+			}
+
 			/// Mad Matrix Bomb Locations Special Case
 			if (stageId == 403 && settings.Layout.Misc.MadMatrixRandomizedBombLocations)
 			{
@@ -4517,6 +4533,8 @@ public partial class MainView : UserControl
 			await sw.WriteLineAsync($"Adjust Mission Counts Reduction %: {settings.Layout.Enemy.AdjustMissionCountsReductionPercent}");
 			await sw.WriteLineAsync($"Keep Type: {settings.Layout.Enemy.KeepType}");
 			await sw.WriteLineAsync($"Random Weapons (Original Enemies Only): {settings.Layout.Enemy.RandomWeapons}");
+			await sw.WriteLineAsync($"Shield/Block Probability: {settings.Layout.Enemy.ShieldBlockProbability}");
+			await sw.WriteLineAsync($"Shield/Block Probability %: {settings.Layout.Enemy.ShieldBlockProbabilityPercent}");
 			await sw.WriteLineAsync($"Only Selected Enemy Types: {settings.Layout.Enemy.OnlySelectedTypes}");
 			if (settings.Layout.Enemy.OnlySelectedTypes)
 			{
@@ -4788,6 +4806,8 @@ public partial class MainView : UserControl
 		Layout_Enemy_CheckBox_AdjustMissionCounts.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
 		Layout_Enemy_CheckBox_KeepType.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
 		Layout_Enemy_CheckBox_RandomWeapons.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Original;
+		Layout_Enemy_CheckBox_ShieldBlockProbability.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value;
+		Layout_Enemy_NumericUpDown_ShieldBlockProbability.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && Layout_Enemy_CheckBox_ShieldBlockProbability.IsChecked.Value;
 		Layout_Enemy_CheckBox_OnlySelectedEnemyTypes.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
 		for (int i = 0; i < EnemyCheckBoxes.Length; i++)
 			EnemyCheckBoxes[i].IsEnabled = Layout_Enemy_CheckBox_OnlySelectedEnemyTypes.IsChecked.Value && Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;

@@ -141,6 +141,11 @@ namespace ShadowRando.Core
 		[IniAlwaysInclude]
 		public bool RandomWeapons;
 		[IniAlwaysInclude]
+		public bool ShieldBlockProbability;
+		[DefaultValue(10)]
+		[IniAlwaysInclude]
+		public int ShieldBlockProbabilityPercent = 10;
+		[IniAlwaysInclude]
 		public bool OnlySelectedTypes;
 		[IniCollection(IniCollectionMode.SingleLine, Format = ", ")]
 		public List<EnemyTypes> SelectedEnemies = [];
