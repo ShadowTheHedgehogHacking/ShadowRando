@@ -7,17 +7,18 @@
              x:Name="FirstScreenPage">
     <StackPanel VerticalAlignment="Center">
         <StackPanel Margin="0,20,0,0" VerticalAlignment="Center" HorizontalAlignment="Center">
-            <Label FontWeight="Bold" FontSize="16" HorizontalAlignment="Center">ShadowRando: A Shadow the Hedgehog Randomizer</Label>
+            <Label FontWeight="Bold" FontSize="16" HorizontalAlignment="Center">ShadowRando: A Shadow the Hedgehog Randomizer (GameCube)</Label>
 			<Button x:Name="FirstScreen_Button_ProjectPage" Margin="10,0,0,0" Click="FirstScreen_Button_ProjectPage_Click" HorizontalAlignment="Center">Project Page</Button>
         </StackPanel>
         <TextBlock Margin="10" xml:space="preserve" TextWrapping="Wrap">The extracted folder should have a 'files' and 'sys' folder inside of it.
-Using GCR and other game extraction methods are NOT supported. Follow the steps below to properly extract your game.
+Using GCR and other game extraction methods are NOT supported.
+Follow the steps below to properly extract your game.
 
 ---Extraction of Game and Launching---
-1. Get the latest release of Dolphin, such as 'Dolphin 2606'
+1. Get the latest release of Dolphin, such as 'Dolphin 2609b'
 2. (Optional: only do this step if you want to keep config separate) Before launching Dolphin, create an empty file 'portable.txt' in the same folder as Dolphin
 3. Open Dolphin
-4. Set game path to your Shadow the Hedgehog NTSC-U ISO
+4. Set game path to your Shadow the Hedgehog GameCube NTSC-U ISO
 5. Right-click 'Shadow The Hedgehog' in the game list
 6. Select 'Properties'
 7. Select 'Filesystem' Tab

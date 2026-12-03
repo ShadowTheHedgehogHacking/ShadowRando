@@ -1,4 +1,8 @@
-# ShadowRando - Shadow the Hedgehog Randomizer
+# ShadowRando - Shadow the Hedgehog Randomizer (GameCube)
+
+> [!NOTE]
+> This is only compatible with the GameCube version (for now). [ShadowRecomp by Fox Workshop](https://github.com/FoxWorkshop/ShadowRecomp) will be supported in a future update when ShadowRecomp v1.1.0 is out.
+
 
 ### Randomization Features
 * Level Order / Story Route Randomization with no deadlocking. You may warp back, but there is always a way forward! Keep trying! A detailed breakdown of Route Options is below.
@@ -10,7 +14,7 @@
 * Model Randomization - See further below in the README (Custom Models) for details. Requires pre-created packs.
 
 ### How to use / play
-ShadowRando **requires** an Extracted Shadow the Hedgehog NTSC-U game. Instructions on how to extract the game are below if you are not familiar with extracting games using Dolphin.
+ShadowRando **requires** an Extracted Shadow the Hedgehog GameCube NTSC-U game. Instructions on how to extract the game are below if you are not familiar with extracting games using Dolphin.
 
 1. Download the newest release from [the "releases" page](https://github.com/ShadowTheHedgehogHacking/ShadowRando/releases)
 2. When launching the program, you will be prompted to choose your Extracted Shadow the Hedgehog folder. Choose the folder that contains both the `sys` and `files` folder.
@@ -102,7 +106,7 @@ Each model must be placed in its own folder, keeping the original file names (P1
 2. (Optional: only do this step if you want to keep config separate) Before launching dolphin, create an empty file
    `portable.txt` in the same folder as Dolphin.exe
 3. Open Dolphin
-4. Set game path to your Shadow the Hedgehog NTSC-U ISO
+4. Set game path to your Shadow the Hedgehog GameCube NTSC-U ISO
 5. Right-click `Shadow The Hedgehog` in the game list
 6. Select `Properties`
 7. Select `Filesystem` Tab
@@ -131,11 +135,3 @@ Each model must be placed in its own folder, keeping the original file names (P1
 1. Right click the Extracted format game (0 filesize entry) and pick `Convert File...`
 2. The Convert window will appear, click "Convert..." and name it `game.iso` for Nintendont, or `ShadowRando.iso` for Dolphin
 3. Move/Save the ISO to the Path Dolphin detects your games. A new full-size entry should appear in your Dolphins game list. Use this when playing the game.
-
-### (Developers Only) How To Build Release Variant
-
-`dotnet publish -c Release -r win-x64`
-
-`dotnet publish -c Release -r linux-x64`
-
-

@@ -11,6 +11,6 @@
 		CanResize="True"
         x:Class="ShadowRando.Views.MainWindow"
         Icon="/Assets/logo.ico"
-        Title="ShadowRando: Shadow the Hedgehog Randomizer"
+        Title="ShadowRando: Shadow the Hedgehog Randomizer (GameCube)"
         SizeChanged="Control_OnSizeChanged">
 </Window>

@@ -22,16 +22,16 @@
 
 	<ItemGroup>
 		<PackageReference Include="AFSLib" Version="1.1.2" />
-		<PackageReference Include="Avalonia" Version="12.1.0" />
-		<PackageReference Include="Avalonia.Desktop" Version="12.1.0" />
-		<PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.0" />
-		<PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.0" />
-		<PackageReference Include="HeroesONE-R" Version="1.0.0" />
-		<PackageReference Include="PanAndZoom" Version="12.0.0.1" />
+		<PackageReference Include="Avalonia" Version="12.2.1" />
+		<PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+		<PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+		<PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.1" />
+		<PackageReference Include="HeroesONE-R" Version="2.0.1" />
+		<PackageReference Include="PanAndZoom" Version="12.2.0" />
 		<PackageReference Include="ShadowFNT" Version="2.0.1" />
-		<PackageReference Include="SkiaSharp" Version="4.150.1" />
-		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.150.1" />
-		<PackageReference Include="MessageBox.Avalonia" Version="12.0.0" />
+		<PackageReference Include="SkiaSharp" Version="4.159.0" />
+		<PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
+		<PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
 	</ItemGroup>
 
 	<ItemGroup>
