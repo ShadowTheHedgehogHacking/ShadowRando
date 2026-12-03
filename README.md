@@ -68,6 +68,8 @@ If your extracted game has this issue detected, a warning will display.
 
 `Enemy - Keep Type` - keeps ground enemies mapped to ground enemies, and flying enemies mapped to flying enemies. Recommended.
 
+`Enemy - Random Weapons` - gives each enemy a random weapon from the ones its type can hold (which may be no weapon). Only applies to Original Enemies; Wild already randomizes weapons.
+
 `Enemy - Only Selected Enemy Types` - allows you to choose which enemies to use in randomization. Note you must have at least one ground and one flying enemy. Additionally, GUN Soldiers require at least one other enemy type due to Link ID constraints relating to them.
 
 `Weapon - Random Weapons in Weapon Boxes` - randomizes weapon boxes only

@@ -1,5 +1,6 @@
 ﻿using MsBox.Avalonia.Enums;
 using MsBox.Avalonia;
+using System;
 using System.Threading.Tasks;
 
 namespace ShadowRando.Core;
@@ -10,5 +11,11 @@ public static class Utils
 	{
 		var msgboxResult = MessageBoxManager.GetMessageBoxStandard(title, message, messageType, messageIcon);
 		return await msgboxResult.ShowAsync();
+	}
+
+	public static T RandomEnumValue<T>(Random r) where T : struct, Enum
+	{
+		var values = Enum.GetValues<T>();
+		return values[r.Next(values.Length)];
 	}
 }

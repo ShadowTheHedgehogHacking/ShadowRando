@@ -332,7 +332,7 @@
                                 </Grid>
                                 <CheckBox x:Name="Layout_Enemy_CheckBox_KeepType" IsChecked="True">Keep Type (Flying -> Flying)</CheckBox>
                                 <CheckBox x:Name="Layout_Enemy_CheckBox_KeepAffiliation" IsEnabled="False">Keep Affiliation (GUN -> GUN)</CheckBox>
-                                <CheckBox x:Name="Layout_Enemy_CheckBox_RandomWeapons" IsEnabled="False">Random Weapons</CheckBox>
+                                <CheckBox x:Name="Layout_Enemy_CheckBox_RandomWeapons">Random Weapons (Original Enemies Only)</CheckBox>
                                 <Grid IsEnabled="False" ColumnDefinitions="Auto, Auto">
                                     <CheckBox x:Name="Layout_Enemy_CheckBox_ShieldBlockProbability" Grid.Column="0">Shield/Block Probability</CheckBox>
                                     <NumericUpDown x:Name="Layout_Enemy_NumericUpDown_ShieldBlockProbability"

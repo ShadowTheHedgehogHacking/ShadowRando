@@ -6,6 +6,46 @@ namespace ShadowRando.Core.SETMutations
 {
 	internal static class EnemySETMutations
 	{
+		internal static void RandomizeHeldWeapons(IReadOnlyList<SetObjectShadow> setData, Random r)
+		{
+			foreach (var entry in setData)
+			{
+				switch (entry)
+				{
+					case Object0064_GUNSoldier enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object0064_GUNSoldier.EWeapon>(r);
+						break;
+					case Object0065_GUNBeetle enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object0065_GUNBeetle.EWeapon>(r);
+						if (enemy.WeaponType == Object0065_GUNBeetle.EWeapon.NONE
+							&& enemy.ActionType == Object0065_GUNBeetle.EAction.USE_WEAPON)
+						{
+							enemy.ActionType = Object0065_GUNBeetle.EAction.SHOCK;
+							if (enemy.SparkDischarge == 0)
+								enemy.SparkDischarge = 2f;
+							if (enemy.SparkWait == 0)
+								enemy.SparkWait = 2f;
+						}
+						break;
+					case Object0066_GUNBigfoot enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object0066_GUNBigfoot.EWeapon>(r);
+						break;
+					case Object0068_GUNRobot enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object0068_GUNRobot.EWeapon>(r);
+						break;
+					case Object0079_EggPawn enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object0079_EggPawn.EWeapon>(r);
+						break;
+					case Object008C_BkGiant enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object008C_BkGiant.EWeapon>(r);
+						break;
+					case Object008D_BkSoldier enemy:
+						enemy.WeaponType = Utils.RandomEnumValue<Object008D_BkSoldier.EWeapon>(r);
+						break;
+				}
+			}
+		}
+
 		internal static void ToGUNSoldier(int index, Object0064_GUNSoldier donor, ref List<SetObjectShadow> setData,
 			Random r, bool ignoreDonorProperties = false)
 		{
