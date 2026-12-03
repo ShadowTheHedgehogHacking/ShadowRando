@@ -84,6 +84,13 @@
 		Credits
 	}
 
+	public enum EnemyAffiliation
+	{
+		GUN,
+		Eggman,
+		BlackArms
+	}
+
 	public enum EnemyTypes
 	{
 		GUNSoldier,

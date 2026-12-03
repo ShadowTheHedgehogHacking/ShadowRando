@@ -68,6 +68,8 @@ If your extracted game has this issue detected, a warning will display.
 
 `Enemy - Keep Type` - keeps ground enemies mapped to ground enemies, and flying enemies mapped to flying enemies. Recommended.
 
+`Enemy - Keep Affiliation` - Keeps the same types (GUN -> GUN, Eggman Robots -> Eggman Robots) which is nice for split path levels like Air Fleet for example, so you don't need to backtrack all paths if doing a "defeat all enemies" mission. Does not apply to `Destructibles To Enemies`.
+
 `Enemy - Random Weapons` - gives each enemy a random weapon from the ones its type can hold (which may be no weapon). Only applies to Original Enemies; Wild already randomizes weapons.
 
 `Enemy - Shield/Block Probability %` - chance to give supported enemies their shield or block ability. Applies to both Original Enemies and Wild.

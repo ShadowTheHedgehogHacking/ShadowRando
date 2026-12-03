@@ -65,6 +65,24 @@ internal static class EnemyHelpers
 		return false;
 	}
 
+	public static EnemyAffiliation GetAffiliation(Type enemyType)
+	{
+		if (enemyType == typeof(Object0064_GUNSoldier)
+			|| enemyType == typeof(Object0065_GUNBeetle)
+			|| enemyType == typeof(Object0066_GUNBigfoot)
+			|| enemyType == typeof(Object0068_GUNRobot))
+		{
+			return EnemyAffiliation.GUN;
+		}
+		if (enemyType == typeof(Object0078_EggPierrot)
+			|| enemyType == typeof(Object0079_EggPawn)
+			|| enemyType == typeof(Object007A_EggShadowAndroid))
+		{
+			return EnemyAffiliation.Eggman;
+		}
+		return EnemyAffiliation.BlackArms;
+	}
+
 	public static bool IsPathTypeFlyingEnemy(Type enemyType)
 	{
 		if (enemyType == typeof(Object0065_GUNBeetle)

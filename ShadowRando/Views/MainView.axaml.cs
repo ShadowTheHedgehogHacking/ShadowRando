@@ -498,6 +498,7 @@ public partial class MainView : UserControl
 		Layout_Enemy_NumericUpDown_AdjustMissionsReductionPercent.Value = settings.Layout.Enemy.AdjustMissionCountsReductionPercent;
 		Layout_Enemy_ComboBox_Mode.SelectedIndex = (int)settings.Layout.Enemy.Mode;
 		Layout_Enemy_CheckBox_KeepType.IsChecked = settings.Layout.Enemy.KeepType;
+		Layout_Enemy_CheckBox_KeepAffiliation.IsChecked = settings.Layout.Enemy.KeepAffiliation;
 		Layout_Enemy_CheckBox_RandomWeapons.IsChecked = settings.Layout.Enemy.RandomWeapons;
 		Layout_Enemy_CheckBox_ShieldBlockProbability.IsChecked = settings.Layout.Enemy.ShieldBlockProbability;
 		Layout_Enemy_NumericUpDown_ShieldBlockProbability.Value = settings.Layout.Enemy.ShieldBlockProbabilityPercent;
@@ -600,6 +601,7 @@ public partial class MainView : UserControl
 		settings.Layout.Enemy.AdjustMissionCountsReductionPercent = (int)Layout_Enemy_NumericUpDown_AdjustMissionsReductionPercent.Value;
 		settings.Layout.Enemy.Mode = (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex;
 		settings.Layout.Enemy.KeepType = Layout_Enemy_CheckBox_KeepType.IsChecked.Value;
+		settings.Layout.Enemy.KeepAffiliation = Layout_Enemy_CheckBox_KeepAffiliation.IsChecked.Value;
 		settings.Layout.Enemy.RandomWeapons = Layout_Enemy_CheckBox_RandomWeapons.IsChecked.Value;
 		settings.Layout.Enemy.ShieldBlockProbability = Layout_Enemy_CheckBox_ShieldBlockProbability.IsChecked.Value;
 		settings.Layout.Enemy.ShieldBlockProbabilityPercent = (int)Layout_Enemy_NumericUpDown_ShieldBlockProbability.Value;
@@ -3305,10 +3307,22 @@ public partial class MainView : UserControl
 
 	private void WildRandomizeAllEnemiesWithTranslations(ref List<SetObjectShadow> setData, IReadOnlyList<Type> allEnemies, IReadOnlyList<Type> groundEnemies, IReadOnlyList<Type> flyingEnemies, IReadOnlyList<Type> pathTypeFlyingEnemies, Random r)
 	{
+		var keepAffiliation = settings.Layout.Enemy.KeepAffiliation;
+		var affiliationPools = Enum.GetValues<EnemyAffiliation>().ToDictionary(a => a, a => (
+			All: FilterByAffiliation(allEnemies, a),
+			Ground: FilterByAffiliation(groundEnemies, a),
+			Flying: FilterByAffiliation(flyingEnemies, a),
+			PathFlying: FilterByAffiliation(pathTypeFlyingEnemies, a)));
+
 		// Wild Randomize of all Enemies
 		for (int i = 0; i < setData.Count; i++)
 		{
 			if (setData[i].List != 0x00 || setData[i].Type < 0x64 || setData[i].Type > 0x93) continue;
+			var (allPool, groundPool, flyingPool, pathFlyingPool) = keepAffiliation
+				? affiliationPools[EnemyHelpers.GetAffiliation(setData[i].GetType())]
+				: (allEnemies, groundEnemies, flyingEnemies, pathTypeFlyingEnemies);
+			if (keepAffiliation && !HasValidReplacement(setData[i], allPool, groundPool, flyingPool, pathFlyingPool))
+				continue;
 			Type randomEnemyType;
 			if (settings.Layout.Enemy.KeepType)
 			{
@@ -3322,16 +3336,16 @@ public partial class MainView : UserControl
 					// if path type enemy
 					if (EnemyHelpers.IsRequiredPathTypeFlyingEnemy(setData[i]))
 					{
-						if (pathTypeFlyingEnemies.Count == 0)
+						if (pathFlyingPool.Count == 0)
 						{
 							// delete the object? for now just skip it
 							continue;
 						}
-						randomEnemyType = pathTypeFlyingEnemies[r.Next(pathTypeFlyingEnemies.Count)];
+						randomEnemyType = pathFlyingPool[r.Next(pathFlyingPool.Count)];
 					}
 					else
 					{
-						randomEnemyType = flyingEnemies[r.Next(flyingEnemies.Count)];
+						randomEnemyType = flyingPool[r.Next(flyingPool.Count)];
 						if (randomEnemyType == typeof(Object0066_GUNBigfoot)) // special case for BkNinja and Bigfoot, since we need to force a specific 
 						{
 							var donor = new Object0066_GUNBigfoot
@@ -3393,16 +3407,16 @@ public partial class MainView : UserControl
 					int randomEnemy;
 					if (setData[i].Link == 0 || setData[i].Link == 50)
 					{
-						randomEnemy = r.Next(groundEnemies.Count); // All enemies if LinkID = 0 or 50
+						randomEnemy = r.Next(groundPool.Count); // All enemies if LinkID = 0 or 50
 					}
 					else
 					{
-						if (groundEnemies[0] == typeof(Object0064_GUNSoldier))
-							randomEnemy = r.Next(1, groundEnemies.Count); // skip GUN Soldiers otherwise
+						if (groundPool[0] == typeof(Object0064_GUNSoldier))
+							randomEnemy = r.Next(1, groundPool.Count); // skip GUN Soldiers otherwise
 						else
-							randomEnemy = r.Next(groundEnemies.Count);
+							randomEnemy = r.Next(groundPool.Count);
 					}
-					randomEnemyType = groundEnemies[randomEnemy];
+					randomEnemyType = groundPool[randomEnemy];
 				}
 			}
 			else
@@ -3410,19 +3424,37 @@ public partial class MainView : UserControl
 				int randomEnemy;
 				if (setData[i].Link == 0 || setData[i].Link == 50)
 				{
-					randomEnemy = r.Next(allEnemies.Count); // All enemies if LinkID = 0 or 50
+					randomEnemy = r.Next(allPool.Count); // All enemies if LinkID = 0 or 50
 				}
 				else
 				{
-					if (groundEnemies.Count > 0 && groundEnemies[0] == typeof(Object0064_GUNSoldier))
-						randomEnemy = r.Next(1, allEnemies.Count); // skip GUN Soldiers otherwise
+					if (groundPool.Count > 0 && groundPool[0] == typeof(Object0064_GUNSoldier))
+						randomEnemy = r.Next(1, allPool.Count); // skip GUN Soldiers otherwise
 					else
-						randomEnemy = r.Next(allEnemies.Count);
+						randomEnemy = r.Next(allPool.Count);
 				}
-				randomEnemyType = allEnemies[randomEnemy];
+				randomEnemyType = allPool[randomEnemy];
 			}
 			SETMutations.MutateObjectAtIndex(i, randomEnemyType, ref setData, true, r);
 		}
+	}
+
+	private static IReadOnlyList<Type> FilterByAffiliation(IReadOnlyList<Type> enemies, EnemyAffiliation affiliation) =>
+		enemies.Where(a => EnemyHelpers.GetAffiliation(a) == affiliation).ToList();
+
+	private bool HasValidReplacement(SetObjectShadow enemy, IReadOnlyList<Type> allPool, IReadOnlyList<Type> groundPool, IReadOnlyList<Type> flyingPool, IReadOnlyList<Type> pathFlyingPool)
+	{
+		var pool = allPool;
+		if (settings.Layout.Enemy.KeepType)
+		{
+			if (!EnemyHelpers.IsFlyingEnemy(enemy))
+				pool = groundPool;
+			else
+				pool = EnemyHelpers.IsRequiredPathTypeFlyingEnemy(enemy) ? pathFlyingPool : flyingPool;
+		}
+		// GUN Soldiers can't be used with Link IDs other than 0 or 50
+		var allowGUNSoldier = enemy.Link == 0 || enemy.Link == 50;
+		return pool.Any(a => allowGUNSoldier || a != typeof(Object0064_GUNSoldier));
 	}
 
 	private void WildRandomizeDestructiblesToEnemies(ref List<SetObjectShadow> setData, int stageId, IReadOnlyList<Type> allEnemies, Random r)
@@ -4532,6 +4564,7 @@ public partial class MainView : UserControl
 			await sw.WriteLineAsync($"Adjust Mission Counts: {settings.Layout.Enemy.AdjustMissionCounts}");
 			await sw.WriteLineAsync($"Adjust Mission Counts Reduction %: {settings.Layout.Enemy.AdjustMissionCountsReductionPercent}");
 			await sw.WriteLineAsync($"Keep Type: {settings.Layout.Enemy.KeepType}");
+			await sw.WriteLineAsync($"Keep Affiliation: {settings.Layout.Enemy.KeepAffiliation}");
 			await sw.WriteLineAsync($"Random Weapons (Original Enemies Only): {settings.Layout.Enemy.RandomWeapons}");
 			await sw.WriteLineAsync($"Shield/Block Probability: {settings.Layout.Enemy.ShieldBlockProbability}");
 			await sw.WriteLineAsync($"Shield/Block Probability %: {settings.Layout.Enemy.ShieldBlockProbabilityPercent}");
@@ -4805,6 +4838,7 @@ public partial class MainView : UserControl
 		Layout_Enemy_ComboBox_Mode.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value;
 		Layout_Enemy_CheckBox_AdjustMissionCounts.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
 		Layout_Enemy_CheckBox_KeepType.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
+		Layout_Enemy_CheckBox_KeepAffiliation.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Wild;
 		Layout_Enemy_CheckBox_RandomWeapons.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && (LayoutEnemyMode)Layout_Enemy_ComboBox_Mode.SelectedIndex == LayoutEnemyMode.Original;
 		Layout_Enemy_CheckBox_ShieldBlockProbability.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value;
 		Layout_Enemy_NumericUpDown_ShieldBlockProbability.IsEnabled = Layout_CheckBox_RandomizeLayouts.IsChecked.Value && Layout_Enemy_CheckBox_ShieldBlockProbability.IsChecked.Value;
