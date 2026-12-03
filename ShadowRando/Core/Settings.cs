@@ -148,6 +148,8 @@ namespace ShadowRando.Core
 		[IniAlwaysInclude]
 		public int ShieldBlockProbabilityPercent = 10;
 		[IniAlwaysInclude]
+		public bool DisableWeaponDrops;
+		[IniAlwaysInclude]
 		public bool OnlySelectedTypes;
 		[IniCollection(IniCollectionMode.SingleLine, Format = ", ")]
 		public List<EnemyTypes> SelectedEnemies = [];

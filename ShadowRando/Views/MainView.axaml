@@ -340,6 +340,7 @@
                                                    Maximum="100" Minimum="0">
                                     </NumericUpDown>
                                 </Grid>
+                                <CheckBox x:Name="Layout_Enemy_CheckBox_DisableWeaponDrops">Disable Weapon Drops</CheckBox>
                                 <CheckBox x:Name="Layout_Enemy_CheckBox_OnlySelectedEnemyTypes"
                                           Click="Shared_CheckBox_UIUpdate_OnClick">
                                     Only Selected Enemy Types
