@@ -682,7 +682,7 @@ namespace ShadowRando.Core.SETMutations
 					newEntry.MoveSpeedRatio = originalEnemy.MoveSpeedRatio;
 					newEntry.AppearType = (Object0065_GUNBeetle.EAppear)originalEnemy.AppearType;
 					newEntry.ActionType = actionType;
-					newEntry.WeaponType = (Object0065_GUNBeetle.EWeapon)r.Next(6);
+					newEntry.WeaponType = Utils.RandomEnumValue<Object0065_GUNBeetle.EWeapon>(r);
 					newEntry.PathType = (Object0065_GUNBeetle.EPathType)originalEnemy.PathType;
 					newEntry.PathVariable = originalEnemy.PathVariable;
 					newEntry.AttackStart = originalEnemy.AttackStart;
@@ -715,7 +715,7 @@ namespace ShadowRando.Core.SETMutations
 					newEntry.MoveSpeedRatio = originalEnemy.MoveSpeedRatio;
 					newEntry.AppearType = (Object0065_GUNBeetle.EAppear)originalEnemy.AppearType;
 					newEntry.ActionType = actionType;
-					newEntry.WeaponType = (Object0065_GUNBeetle.EWeapon)r.Next(6);
+					newEntry.WeaponType = Utils.RandomEnumValue<Object0065_GUNBeetle.EWeapon>(r);
 					newEntry.PathType = (Object0065_GUNBeetle.EPathType)originalEnemy.PathType;
 					newEntry.PathVariable = originalEnemy.PathVariable;
 					newEntry.AttackStart = originalEnemy.AttackStart;
@@ -1366,7 +1366,7 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 2,
 				HaveShield = r.Next(10) == 1 ? (ENoYes)1 : (ENoYes)0, // 10% chance of shield
-				WeaponType = (Object0064_GUNSoldier.EWeapon)r.Next(7),
+				WeaponType = Utils.RandomEnumValue<Object0064_GUNSoldier.EWeapon>(r),
 				AppearType = Object0064_GUNSoldier.EAppear.RANDOM_MOVE,
 				Pos0_WaitType = Object0064_GUNSoldier.EWaitType.ATTACK,
 				Pos0_WaitSec = 2,
@@ -1387,7 +1387,7 @@ namespace ShadowRando.Core.SETMutations
 
 		internal static void ToGUNBeetle(int index, ref List<SetObjectShadow> setData, Random r)
 		{
-			var weapon = (Object0065_GUNBeetle.EWeapon)r.Next(6);
+			var weapon = Utils.RandomEnumValue<Object0065_GUNBeetle.EWeapon>(r);
 
 			var donor = new Object0065_GUNBeetle
 			{
@@ -1409,7 +1409,7 @@ namespace ShadowRando.Core.SETMutations
 				PathVariable = r.Next(10, 41),
 				AttackStart = 0.4f,
 				AttackEnd = 0.6f,
-				PatrolReversed = (ENoYes)r.Next(2),
+				PatrolReversed = Utils.RandomEnumValue<ENoYes>(r),
 				IsGolden = r.Next(20) == 1 ? (ENoYes)1 : (ENoYes)0, // 5% chance of golden
 				SparkDischarge = 2f,
 				SparkWait = 2f,
@@ -1430,8 +1430,8 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 400,
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 1, // end EnemyBase
-				AppearType = (Object0066_GUNBigfoot.EAppear)r.Next(5),
-				WeaponType = (Object0066_GUNBigfoot.EWeapon)r.Next(2),
+				AppearType = Utils.RandomEnumValue<Object0066_GUNBigfoot.EAppear>(r),
+				WeaponType = Utils.RandomEnumValue<Object0066_GUNBigfoot.EWeapon>(r),
 				OffsetPos_Y = 50
 			};
 			ToGUNBigfoot(index, donor, ref setData, r, true);
@@ -1450,9 +1450,9 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 400,
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 1, // end EnemyBase
-				AppearType = (Object0068_GUNRobot.EAppear)r.Next(4),
-				WeaponType = (Object0068_GUNRobot.EWeapon)r.Next(6),
-				BodyType = (Object0068_GUNRobot.EBody)r.Next(2),
+				AppearType = Utils.RandomEnumValue<Object0068_GUNRobot.EAppear>(r),
+				WeaponType = Utils.RandomEnumValue<Object0068_GUNRobot.EWeapon>(r),
+				BodyType = Utils.RandomEnumValue<Object0068_GUNRobot.EBody>(r),
 				OffsetPos_X = 0,
 				OffsetPos_Y = 50,
 				OffsetPos_Z = 0,
@@ -1487,7 +1487,7 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 200,
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 1, // end EnemyBase
-				AppearType = (Object0078_EggPierrot.EAppear)r.Next(2),
+				AppearType = Utils.RandomEnumValue<Object0078_EggPierrot.EAppear>(r),
 				UnknownInt = 0,
 				BombTime = r.Next(4, 9),
 				OffsetPos_X = 0,
@@ -1511,8 +1511,8 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 1, // end EnemyBase
 				HaveShield = r.Next(10) == 1 ? (ENoYes)1 : (ENoYes)0, // 10% chance of shield
-				AppearType = (Object0079_EggPawn.EAppear)r.Next(4),
-				WeaponType = (Object0079_EggPawn.EWeapon)r.Next(4),
+				AppearType = Utils.RandomEnumValue<Object0079_EggPawn.EAppear>(r),
+				WeaponType = Utils.RandomEnumValue<Object0079_EggPawn.EWeapon>(r),
 				OffsetPos_X = 0,
 				OffsetPos_Y = 50,
 				OffsetPos_Z = 0,
@@ -1547,7 +1547,7 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 200,
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 5, // end EnemyBase
-				AppearType = (Object007A_EggShadowAndroid.EAppear)r.Next(2),
+				AppearType = Utils.RandomEnumValue<Object007A_EggShadowAndroid.EAppear>(r),
 				OffsetPos_X = 0,
 				OffsetPos_Y = 50,
 				OffsetPos_Z = 0
@@ -1568,8 +1568,8 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 115,
 				SearchHeightOffset = -40,
 				MoveSpeedRatio = 1, // end EnemyBase
-				AppearType = (Object008C_BkGiant.EAppear)r.Next(2),
-				WeaponType = (Object008C_BkGiant.EWeapon)r.Next(3),
+				AppearType = Utils.RandomEnumValue<Object008C_BkGiant.EAppear>(r),
+				WeaponType = Utils.RandomEnumValue<Object008C_BkGiant.EWeapon>(r),
 				OffsetPos_Y = 30,
 				CanBlockShots = r.Next(10) == 1 ? (ENoYes)1 : (ENoYes)0, // 10% chance of shield
 			};
@@ -1589,7 +1589,7 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 2,
 				HaveShield = r.Next(10) == 1 ? (ENoYes)1 : (ENoYes)0, // 10% chance of shield
-				WeaponType = (Object008D_BkSoldier.EWeapon)r.Next(9),
+				WeaponType = Utils.RandomEnumValue<Object008D_BkSoldier.EWeapon>(r),
 				AppearType = Object008D_BkSoldier.EAppear.RANDOM_MOVE,
 				Pos0_WaitType = Object008D_BkSoldier.EWaitType.ATTACK,
 				Pos0_WaitSec = 2,
@@ -1635,7 +1635,7 @@ namespace ShadowRando.Core.SETMutations
 				PathVariable = r.Next(10, 41),
 				AttackStart = 0.4f,
 				AttackEnd = 0.6f,
-				PatrolReversed = (ENoYes)r.Next(2),
+				PatrolReversed = Utils.RandomEnumValue<ENoYes>(r),
 				BodyAndDeathType = (Object008E_BkWingLarge.EBodyAndDeathType)bodyType
 			};
 			ToBkWingLarge(index, donor, ref setData, r, true);
@@ -1660,7 +1660,7 @@ namespace ShadowRando.Core.SETMutations
 				PathVariable = r.Next(10, 41),
 				AttackStart = 0.4f,
 				AttackEnd = 0.6f,
-				PatrolReversed = (ENoYes)r.Next(2),
+				PatrolReversed = Utils.RandomEnumValue<ENoYes>(r),
 			};
 			ToBkWingSmall(index, donor, ref setData, r, true);
 		}
@@ -1678,7 +1678,7 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 200,
 				SearchHeightOffset = 0,
 				MoveSpeedRatio = 1,
-				WormType = (Object0090_BkWorm.EWormType)r.Next(3),
+				WormType = Utils.RandomEnumValue<Object0090_BkWorm.EWormType>(r),
 				AttackCount = r.Next(1, 5),
 				AppearDelay = r.Next(3),
 				Unknown1 = -1,
@@ -1689,7 +1689,7 @@ namespace ShadowRando.Core.SETMutations
 
 		internal static void ToBkLarva(int index, ref List<SetObjectShadow> setData, Random r)
 		{
-			var appearType = (Object0091_BkLarva.EAppear)r.Next(2);
+			var appearType = Utils.RandomEnumValue<Object0091_BkLarva.EAppear>(r);
 			var donor = new Object0091_BkLarva
 			{
 				List = 0x00,
@@ -1723,7 +1723,7 @@ namespace ShadowRando.Core.SETMutations
 				SearchHeight = 150,
 				SearchHeightOffset = 0,
 				Health = numberOfChibi * 4,
-				StartingState = (Object0092_BkChaos.EState)r.Next(2),
+				StartingState = Utils.RandomEnumValue<Object0092_BkChaos.EState>(r),
 				NumberOfChibi = numberOfChibi,
 				BrokenPieceFlyDistance = r.Next(10, 51),
 				BrokenPieceFlyOffset = 0,
@@ -1735,7 +1735,7 @@ namespace ShadowRando.Core.SETMutations
 
 		internal static void ToBkNinja(int index, ref List<SetObjectShadow> setData, Random r)
 		{
-			var appearType = (Object0093_BkNinja.EAppear)r.Next(4);
+			var appearType = Utils.RandomEnumValue<Object0093_BkNinja.EAppear>(r);
 			var donor = new Object0093_BkNinja
 			{
 				List = 0x00,

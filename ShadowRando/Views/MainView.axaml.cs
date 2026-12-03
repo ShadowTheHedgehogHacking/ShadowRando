@@ -3330,7 +3330,7 @@ public partial class MainView : UserControl
 								SearchHeightOffset = 0,
 								MoveSpeedRatio = 1, // end EnemyBase
 								AppearType = Object0066_GUNBigfoot.EAppear.ZUTTO_HOVERING,
-								WeaponType = (Object0066_GUNBigfoot.EWeapon)r.Next(2),
+								WeaponType = Utils.RandomEnumValue<Object0066_GUNBigfoot.EWeapon>(r),
 								OffsetPos_Y = 50
 							};
 							SETMutations.MutateObjectAtIndex(i, donor, ref setData, true, r);
