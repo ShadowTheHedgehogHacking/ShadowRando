@@ -67,17 +67,13 @@
 	public enum LayoutEnemyMode
 	{
 		Original,
-		Wild,
-		OneToOnePerStage,
-		OneToOneGlobal
+		Wild
 	}
 
 	public enum LayoutPartnerMode
 	{
 		Original,
-		Wild,
-		OneToOnePerStage,
-		OneToOneGlobal
+		Wild
 	}
 
 	public enum MusicCategory

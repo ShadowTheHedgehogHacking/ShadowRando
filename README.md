@@ -82,8 +82,6 @@ If your extracted game has this issue detected, a warning will display.
 
 `Partner - Keep Affiliation of Original Object` - Ensures originally dark partner objects only pick a dark partner, and hero only picks a hero partner. Recommended for non-reloaded variants of the game.
 
-Both Enemy and Partner only feature "Original (untouched)" and "Wild" randomization options as of v0.5. In the future 1:1 mappings will be possible.
-
 ----
 
 ### Custom Music
